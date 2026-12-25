@@ -149,3 +149,37 @@ For a quick interactive view of a trained agent, run:
 ```bash
 python realistic.py ppo_fixed_seed0
 ```
+---
+
+## 📊 Experimental Results
+
+All four PPO agents were evaluated over 100 episodes using the original LunarLander reward function.
+
+| Agent | Average Reward | Benchmark Success |
+|---|---:|---:|
+| Baseline | 255.24 | 99% |
+| Time Penalty | 265.08 | 100% |
+| Hover Bonus | -29.68 | 0% |
+| Fixed-State | **268.29** | **100%** |
+
+### Evaluation Dashboard
+
+![Evaluation Dashboard](results/evaluation_dashboard.png)
+
+### Key Findings
+
+- Fixed-State achieved the highest average reward.
+- Time Penalty achieved a 100% benchmark success rate.
+- Hover Bonus failed, demonstrating the risks of poorly designed reward functions.
+
+*Benchmark success means episode reward ≥ 200, not independently verified physical landing.*
+
+## 🎬 Agent Demonstrations
+
+| Agent | Demo |
+|---|---|
+| Baseline | [Watch video](videos/showcase/baseline_none.mp4) |
+| Time Penalty | [Watch video](videos/showcase/time_penalty.mp4) |
+| Fixed-State | [Watch video](videos/showcase/fixed_state.mp4) |
+
+The Hover Bonus agent did not achieve the benchmark in 30 showcase attempts.
